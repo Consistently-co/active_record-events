@@ -89,4 +89,21 @@ RSpec.describe ActiveRecord::Events::Naming do
       expect(subject.field).to eq('completion_time')
     end
   end
+
+  {
+    complete: 'completed',
+    publish: 'published',
+    ban: 'banned',
+    submit: 'submitted',
+    verify: 'verified',
+    send: 'sent'
+  }.each do |infinitive, past_participle|
+    context "with the verb '#{infinitive}'" do
+      let(:event_name) { infinitive }
+
+      it 'generates a scope name' do
+        expect(subject.scope).to eq(past_participle)
+      end
+    end
+  end
 end
